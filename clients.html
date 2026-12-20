@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Our Clients · Lakshmi Mobility Solution Pvt. Ltd.">
   <meta property="og:description" content="Lakshmi Mobility Solution serves Sri Chaitanya Techno School and Narayana e-Techno School campuses across Nashik, Ahmednagar, Shirdi, Kopargaon and Shrirampur.">
-  <meta property="og:image" content="https://lakshmimobilitysolutions.com/photo-team-bus.jpg">
+  <meta property="og:image" content="https://lakshmimobilitysolutions.com/photo-handover-family.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,14 +75,9 @@
       <div class="wrap">
         <div class="section-head reveal">
           <p class="eyebrow">On the ground</p>
-          <h2>Our teams at work</h2>
+          <h2>At our client campuses</h2>
         </div>
-        <div class="gallery">
-          <figure class="wide reveal"><img src="photo-campus-buses.jpg" alt="Lakshmi team with buses at the Ahmednagar campus" width="2000" height="1000" loading="lazy"><figcaption>Ahmednagar campus</figcaption></figure>
-          <figure class="reveal"><img src="photo-uniforms.jpg" alt="Housekeeping staff in uniform" width="1200" height="1500" loading="lazy"><figcaption>Housekeeping</figcaption></figure>
-          <figure class="reveal"><img src="photo-shirdi-campus.jpg" alt="Sri Chaitanya Techno School Shirdi campus gate" width="2000" height="1000" loading="lazy"><figcaption>Shirdi campus</figcaption></figure>
-          <figure class="wide reveal"><img src="photo-fleet-team.jpg" alt="Lakshmi team in front of a school bus near Shirdi" width="2000" height="1000" loading="lazy"><figcaption>Bus team, Shirdi</figcaption></figure>
-        </div>
+        <div class="reveal"><div class="slider" data-interval="5000" style="--ratio:2 / 1" role="region" aria-roledescription="carousel" aria-label="Our buses and teams at client campuses"><div class="slides"><figure class="slide on"><img src="photo-campus-buses.jpg" alt="Lakshmi team with buses at the Ahmednagar campus" width="2000" height="1000" loading="lazy"><figcaption>Sri Chaitanya · Ahmednagar campus</figcaption></figure><figure class="slide"><img src="photo-narayana-side.jpg" alt="Narayana e-Techno School bus in Nashik" width="2000" height="1050" loading="lazy"><figcaption>Narayana e-Techno School · Nashik</figcaption></figure><figure class="slide"><img src="photo-shirdi-campus.jpg" alt="Sri Chaitanya Techno School Shirdi campus gate" width="2000" height="1000" loading="lazy"><figcaption>Sri Chaitanya · Shirdi campus</figcaption></figure><figure class="slide"><img src="photo-fleet-row.jpg" alt="New buses lined up at a Sri Chaitanya campus" width="2000" height="1157" loading="lazy"><figcaption>New buses at a Sri Chaitanya campus</figcaption></figure></div><button class="nav prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button class="nav next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><div class="dots"></div></div></div>
       </div>
     </section>
 
@@ -106,7 +101,7 @@
       <div>
         <span class="brand-blocks" aria-hidden="true"><span>L</span><span>A</span><span>K</span><span>S</span><span>H</span><span>M</span><span>I</span></span>
         <p class="brand-name" style="margin:8px 0 0">Mobility Solution Pvt. Ltd.</p>
-        <p style="margin:14px 0 0;max-width:360px">School bus contractor, housekeeping services and manpower supply. Safe mobility, trusted manpower, complete solutions.</p>
+        <p style="margin:14px 0 0;max-width:360px">School bus contractor, housekeeping and manpower supply in Nashik. On the road since 1995.</p>
         <address>Shop No. 5069, Roongta Shopping Hub,<br>Opp. Opal Blue Hospital, Kamod Nagar,<br>Indira Nagar, Nashik – 422009</address>
       </div>
       <div>
@@ -130,7 +125,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span id="yr">2026</span> Lakshmi Mobility Solution Pvt. Ltd. · Incorporated 2013</span>
+      <span>© <span id="yr">2026</span> Lakshmi Mobility Solution Pvt. Ltd. · Since 1995</span>
       <span>Nashik, Maharashtra</span>
     </div>
   </footer>
@@ -149,6 +144,32 @@
       }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
       els.forEach(function (e) { io.observe(e); });
     })();
+    document.querySelectorAll('.slider').forEach(function (s, idx) {
+      var slides = s.querySelectorAll('.slide'), dots = s.querySelector('.dots'), i = 0, timer = null;
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var every = parseInt(s.dataset.interval || '5000', 10);
+      slides.forEach(function (_, n) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.setAttribute('aria-label', 'Show photo ' + (n + 1));
+        b.addEventListener('click', function () { go(n); restart(); });
+        dots.appendChild(b);
+      });
+      var dotEls = dots.querySelectorAll('button');
+      function go(n) {
+        slides[i].classList.remove('on'); dotEls[i].classList.remove('on');
+        i = (n + slides.length) % slides.length;
+        slides[i].classList.add('on'); dotEls[i].classList.add('on');
+      }
+      function start() { if (!still && slides.length > 1) timer = setInterval(function () { go(i + 1); }, every); }
+      function stop() { clearInterval(timer); timer = null; }
+      function restart() { stop(); start(); }
+      s.querySelector('.prev').addEventListener('click', function () { go(i - 1); restart(); });
+      s.querySelector('.next').addEventListener('click', function () { go(i + 1); restart(); });
+      s.addEventListener('mouseenter', stop); s.addEventListener('mouseleave', start);
+      s.addEventListener('focusin', stop); s.addEventListener('focusout', start);
+      dotEls[0].classList.add('on');
+      setTimeout(start, idx * 700);
+    });
   </script>
 </body>
 </html>
