@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Our Clients · Lakshmi Mobility Solution Pvt. Ltd.">
   <meta property="og:description" content="Lakshmi Mobility Solution serves Sri Chaitanya Techno School and Narayana e-Techno School campuses across Nashik, Ahmednagar, Shirdi, Kopargaon and Shrirampur.">
-  <meta property="og:image" content="https://lakshmimobilitysolutions.com/photo-handover-family.jpg">
+  <meta property="og:image" content="https://lakshmimobilitysolutions.com/hero-1.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -165,8 +165,6 @@
       function restart() { stop(); start(); }
       s.querySelector('.prev').addEventListener('click', function () { go(i - 1); restart(); });
       s.querySelector('.next').addEventListener('click', function () { go(i + 1); restart(); });
-      s.addEventListener('mouseenter', stop); s.addEventListener('mouseleave', start);
-      s.addEventListener('focusin', stop); s.addEventListener('focusout', start);
       dotEls[0].classList.add('on');
       setTimeout(start, idx * 700);
     });
