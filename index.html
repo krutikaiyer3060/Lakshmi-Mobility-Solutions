@@ -1,996 +1,225 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LAKSHMI MOBILITY SOLUTION PVT. LTD. - Safe Mobility, Trusted Manpower</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --red: #E53935;
-            --orange: #FB8C00;
-            --yellow: #FDD835;
-            --green: #43A047;
-            --blue: #1E88E5;
-            --violet: #6A1B9A;
-            --purple: #3F51B5;
-            --dark-purple: #2c1a6e;
-            --light-purple: #f0ebff;
-        }
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: 'Poppins', sans-serif;
-            line-height: 1.6;
-            color: #333;
-            overflow-x: hidden;
-        }
-        header {
-            background: linear-gradient(135deg, var(--purple), var(--violet));
-            color: white;
-            padding: 1rem 0;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
-        }
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-        }
-        .logo .rainbow-text {
-            background: linear-gradient(45deg, var(--red), var(--orange), var(--yellow), var(--green), var(--blue), var(--violet));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-left: 0.5rem;
-        }
-        nav ul {
-            list-style: none;
-            display: flex;
-        }
-        nav ul li {
-            margin-left: 2rem;
-        }
-        nav ul li a {
-            color: white;
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s;
-            position: relative;
-        }
-        nav ul li a:hover {
-            color: var(--yellow);
-        }
-        nav ul li a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--yellow);
-            transition: width 0.3s;
-        }
-        nav ul li a:hover::after {
-            width: 100%;
-        }
-        .hero {
-            background: linear-gradient(135deg, var(--light-purple), white);
-            padding: 150px 2rem 100px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="%236A1B9A" opacity="0.05" points="0,1000 1000,0 1000,1000"/></svg>');
-            background-size: cover;
-        }
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        .hero h1 {
-            font-size: 3.5rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            color: var(--violet);
-        }
-        .rotating-text {
-            font-size: 1.5rem;
-            color: var(--purple);
-            margin-bottom: 2rem;
-            min-height: 2rem;
-        }
-        .tagline {
-            font-size: 1.2rem;
-            color: #666;
-            margin-bottom: 2rem;
-        }
-        .cta-button {
-            display: inline-block;
-            background: linear-gradient(45deg, var(--purple), var(--violet));
-            color: white;
-            padding: 1rem 2rem;
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: 600;
-            transition: all 0.3s;
-            box-shadow: 0 10px 30px rgba(106, 27, 154, 0.3);
-            margin: 0.5rem;
-        }
-        .cta-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(106, 27, 154, 0.4);
-        }
-        .cta-button.secondary {
-            background: transparent;
-            color: var(--violet);
-            border: 2px solid var(--violet);
-        }
-        .cta-button.secondary:hover {
-            background: var(--violet);
-            color: white;
-        }
-        .about {
-            padding: 80px 2rem;
-            background: white;
-        }
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--violet);
-            margin-bottom: 3rem;
-        }
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
-        .about-text h3 {
-            color: var(--purple);
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-        }
-        .about-text p {
-            margin-bottom: 1.5rem;
-            color: #555;
-        }
-        .experience-badge {
-            background: linear-gradient(45deg, var(--red), var(--orange));
-            color: white;
-            padding: 1rem 2rem;
-            border-radius: 15px;
-            display: inline-block;
-            font-weight: 600;
-            margin-top: 1rem;
-        }
-        .about-image {
-            text-align: center;
-        }
-        .about-image i {
-            font-size: 12rem;
-            background: linear-gradient(45deg, var(--purple), var(--violet));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .services {
-            padding: 80px 2rem;
-            background: var(--light-purple);
-        }
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-        .service-card {
-            background: white;
-            padding: 2rem;
-            border-radius: 20px;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-        .service-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 5px;
-            background: linear-gradient(45deg, var(--red), var(--orange), var(--yellow), var(--green), var(--blue), var(--violet));
-        }
-        .service-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-        }
-        .service-card i {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            background: linear-gradient(45deg, var(--purple), var(--violet));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .service-card h3 {
-            color: var(--violet);
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-        }
-        .service-card p {
-            color: #666;
-            margin-bottom: 1.5rem;
-        }
-        .service-features {
-            list-style: none;
-            text-align: left;
-        }
-        .service-features li {
-            padding: 0.5rem 0;
-            padding-left: 1.5rem;
-            position: relative;
-            color: #555;
-        }
-        .service-features li::before {
-            content: '✓';
-            position: absolute;
-            left: 0;
-            color: var(--green);
-            font-weight: bold;
-        }
-        .clients {
-            padding: 80px 2rem;
-            background: white;
-        }
-        .clients-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-        .client-card {
-            background: linear-gradient(135deg, var(--purple), var(--violet));
-            color: white;
-            padding: 2rem;
-            border-radius: 15px;
-            text-align: center;
-            transition: all 0.3s;
-        }
-        .client-card:hover {
-            transform: scale(1.05);
-        }
-        .client-card i {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            color: var(--yellow);
-        }
-        .client-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-        }
-        .client-card p {
-            opacity: 0.9;
-        }
-        .contact {
-            padding: 80px 2rem;
-            background: var(--light-purple);
-        }
-        .contact-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            margin-top: 3rem;
-        }
-        .contact-info {
-            background: white;
-            padding: 2rem;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-        .contact-info h3 {
-            color: var(--violet);
-            font-size: 1.5rem;
-            margin-bottom: 2rem;
-        }
-        .contact-item {
-            display: flex;
-            align-items: flex-start;
-            margin-bottom: 1.5rem;
-        }
-        .contact-item i {
-            font-size: 1.2rem;
-            color: var(--purple);
-            margin-right: 1rem;
-            margin-top: 0.3rem;
-            width: 20px;
-        }
-        .contact-item div strong {
-            color: var(--violet);
-        }
-        .whatsapp-button {
-            background: #25D366;
-            color: white;
-            padding: 1rem 2rem;
-            text-decoration: none;
-            border-radius: 50px;
-            display: inline-flex;
-            align-items: center;
-            font-weight: 600;
-            transition: all 0.3s;
-            margin-top: 1rem;
-        }
-        .whatsapp-button:hover {
-            background: #128C7E;
-            transform: translateY(-2px);
-        }
-        .whatsapp-button i {
-            margin-right: 0.5rem;
-            font-size: 1.5rem;
-        }
-        .contact-form {
-            background: white;
-            padding: 2rem;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            color: var(--violet);
-            font-weight: 500;
-        }
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 1rem;
-            border: 2px solid #e0e0e0;
-            border-radius: 10px;
-            font-size: 1rem;
-            transition: all 0.3s;
-        }
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--purple);
-            box-shadow: 0 0 0 3px rgba(106, 27, 154, 0.1);
-        }
-        .submit-btn {
-            background: linear-gradient(45deg, var(--purple), var(--violet));
-            color: white;
-            padding: 1rem 2rem;
-            border: none;
-            border-radius: 50px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            width: 100%;
-        }
-        .submit-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(106, 27, 154, 0.3);
-        }
-        footer {
-            background: linear-gradient(135deg, var(--violet), var(--purple));
-            color: white;
-            text-align: center;
-            padding: 3rem 2rem;
-        }
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        .footer-logo {
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-        }
-        .footer-logo .rainbow-text {
-            background: linear-gradient(45deg, var(--red), var(--orange), var(--yellow), var(--green), var(--blue), var(--violet));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .footer-links {
-            margin: 2rem 0;
-        }
-        .footer-links a {
-            color: white;
-            text-decoration: none;
-            margin: 0 1rem;
-            transition: color 0.3s;
-        }
-        .footer-links a:hover {
-            color: var(--yellow);
-        }
-        .footer-info {
-            margin-top: 2rem;
-            opacity: 0.9;
-        }
-        @media (max-width: 768px) {
-            nav ul {
-                display: none;
-            }
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-            .hero p {
-                font-size: 1rem;
-            }
-            .about-content,
-            .contact-content {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-            .services-grid {
-                grid-template-columns: 1fr;
-            }
-            .cta-button {
-                display: block;
-                margin: 1rem auto;
-                max-width: 250px;
-            }
-        }
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        .fade-in-up {
-            animation: fadeInUp 0.8s ease-out;
-        }
-        .rotating-text span {
-            display: none;
-        }
-        .rotating-text span.active {
-            display: inline;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lakshmi Mobility Solution Pvt. Ltd. · School Bus, Housekeeping & Manpower in Nashik</title>
+  <meta name="description" content="Lakshmi Mobility Solution Pvt. Ltd., Nashik: school bus contractor, housekeeping services and manpower supply for schools and companies. 25+ years of combined experience.">
+  <meta name="theme-color" content="#1a104c">
+  <link rel="canonical" href="https://lakshmimobilitysolutions.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lakshmi Mobility Solution Pvt. Ltd. · School Bus, Housekeeping & Manpower in Nashik">
+  <meta property="og:description" content="Lakshmi Mobility Solution Pvt. Ltd., Nashik: school bus contractor, housekeeping services and manpower supply for schools and companies. 25+ years of combined experience.">
+  <meta property="og:image" content="https://lakshmimobilitysolutions.com/photo-team-bus.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Oswald:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-    <header>
-        <nav>
-            <div class="logo">
-                <i class="fas fa-bus"></i>
-                LAKSHMI <span class="rainbow-text">MOBILITY</span>
-            </div>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#clients">Clients</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h1>LAKSHMI MOBILITY SOLUTION</h1>
-            <div class="rotating-text">
-                <span class="active">Bus Contractor</span>
-                <span>Housekeeping Services</span>
-                <span>Manpower Supply</span>
-            </div>
-            <p class="tagline">Safe Mobility, Trusted Manpower, Complete Solutions</p>
-            <p style="margin-bottom: 2rem; color: #666;">25+ Years of Excellence | Incorporated in 2013</p>
-            <a href="#contact" class="cta-button">Contact Us</a>
-            <a href="#services" class="cta-button secondary">Our Services</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="rainbow"></div>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Lakshmi Mobility Solution Pvt. Ltd. home">
+        <span class="brand-blocks" aria-hidden="true"><span>L</span><span>A</span><span>K</span><span>S</span><span>H</span><span>M</span><span>I</span></span>
+        <span class="brand-name">Mobility Solution Pvt. Ltd.</span>
+      </a>
+      <label for="nav-toggle" class="nav-toggle-label">Menu ☰</label>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="clients.html">Clients</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a class="nav-call" href="tel:+917020583458">Call +91 70205 83458</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div>
+          <div class="hero-tags">
+            <span class="tag"><i style="background:var(--c-red)"></i>Bus Contractor</span>
+            <span class="tag"><i style="background:var(--c-green)"></i>Housekeeping</span>
+            <span class="tag"><i style="background:var(--c-purple)"></i>Manpower Supply</span>
+          </div>
+          <h1>Safe journeys.<br><span class="hl">Trusted people.</span></h1>
+          <div class="rule"></div>
+          <p class="hero-lead">School bus services, housekeeping and trained manpower for schools and businesses across Nashik, Ahmednagar and Shirdi.</p>
+          <div class="hero-actions">
+            <a class="btn btn-ink" href="tel:+917020583458"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call +91 70205 83458</a>
+            <a class="btn btn-outline" href="services.html">Our services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
         </div>
+        <div class="collage">
+          <div class="main zoom"><img src="photo-team-bus.jpg" alt="Lakshmi Mobility Solution staff in front of a school bus" width="2000" height="972"></div>
+          <div class="inset"><img src="photo-uniforms.jpg" alt="Two housekeeping staff in Lakshmi uniforms" width="1200" height="1500"></div>
+          <div class="hero-badge"><strong>25+</strong><span>years of combined experience</span></div>
+        </div>
+      </div>
     </section>
 
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">About Us</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <h3>Your Trusted Partner in Mobility & Manpower Solutions</h3>
-                    <p>LAKSHMI MOBILITY SOLUTION PVT. LTD. is a leading provider of comprehensive mobility and manpower services. With over 25 years of combined experience in the industry, we officially incorporated in 2013 to bring professional, reliable services to educational institutions and businesses.</p>
-                    <p>We specialize in providing safe, efficient transportation solutions and professional staffing services. Our commitment to excellence, safety, and customer satisfaction has made us the preferred choice for schools and organizations across Maharashtra.</p>
-                    <div class="experience-badge">
-                        <i class="fas fa-star"></i> 25+ Years of Combined Experience
-                    </div>
-                </div>
-                <div class="about-image">
-                    <i class="fas fa-handshake"></i>
-                </div>
-            </div>
-        </div>
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><strong>25+</strong><span>Years of combined experience</span></div>
+        <div class="stat"><strong>2013</strong><span>Incorporated as a Pvt. Ltd.</span></div>
+        <div class="stat"><strong>9</strong><span>School campuses served</span></div>
+        <div class="stat"><strong>3</strong><span>Services under one roof</span></div>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="wrap">
+        <p class="statement reveal">From the morning pickup to the last bell, we keep schools <em>moving, clean and staffed</em>, with dependable buses, professional drivers and well-trained support teams.</p>
+      </div>
     </section>
 
-    <section id="services" class="services">
-        <div class="container">
-            <h2 class="section-title">Our Services</h2>
-            <div class="services-grid">
-                <div class="service-card">
-                    <i class="fas fa-bus"></i>
-                    <h3>Bus Contractor Services</h3>
-                    <p>Complete school transportation solutions with professional drivers and trained conductors.</p>
-                    <ul class="service-features">
-                        <li>School bus services</li>
-                        <li>Professional drivers</li>
-                        <li>Trained conductors</li>
-                        <li>Safe & reliable transport</li>
-                        <li>Regular maintenance</li>
-                    </ul>
-                </div>
-                <div class="service-card">
-                    <i class="fas fa-broom"></i>
-                    <h3>Housekeeping Services</h3>
-                    <p>Professional cleaning and maintenance staff for schools and commercial establishments.</p>
-                    <ul class="service-features">
-                        <li>Professional cleaning staff</li>
-                        <li>Regular maintenance</li>
-                        <li>School premises cleaning</li>
-                        <li>Commercial establishments</li>
-                        <li>Quality assurance</li>
-                    </ul>
-                </div>
-                <div class="service-card">
-                    <i class="fas fa-users"></i>
-                    <h3>Manpower Supply</h3>
-                    <p>Reliable manpower solutions including drivers, conductors, maids, and support staff.</p>
-                    <ul class="service-features">
-                        <li>Experienced drivers</li>
-                        <li>Trained conductors</li>
-                        <li>Professional maids</li>
-                        <li>School support staff</li>
-                        <li>Background verified</li>
-                    </ul>
-                </div>
-            </div>
+    <div class="ribbon" aria-label="Schools we serve">
+      <div class="ribbon-track"><span>Sri Chaitanya · Manori</span><span>Sri Chaitanya · Chandshi</span><span>Sri Chaitanya · Shirdi</span><span>Sri Chaitanya · Kopargaon</span><span>Sri Chaitanya · Shrirampur</span><span>Sri Chaitanya · Ahmednagar</span><span>Narayana · Ravi Shankar Marg</span><span>Narayana · Gangapur Road</span><span>Narayana · Aurangabad Naka</span><span aria-hidden="true">Sri Chaitanya · Manori</span><span aria-hidden="true">Sri Chaitanya · Chandshi</span><span aria-hidden="true">Sri Chaitanya · Shirdi</span><span aria-hidden="true">Sri Chaitanya · Kopargaon</span><span aria-hidden="true">Sri Chaitanya · Shrirampur</span><span aria-hidden="true">Sri Chaitanya · Ahmednagar</span><span aria-hidden="true">Narayana · Ravi Shankar Marg</span><span aria-hidden="true">Narayana · Gangapur Road</span><span aria-hidden="true">Narayana · Aurangabad Naka</span></div>
+    </div>
+
+    <section class="section cream">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">What we do</p>
+          <h2>Complete solutions for schools &amp; businesses</h2>
+          <p>One trusted partner for transport, cleanliness and staffing.</p>
         </div>
+        <div class="grid grid-3">
+          <article class="svc-card reveal" style="--accent:var(--c-red)">
+            <img src="photo-bus-side.jpg" alt="Yellow school bus operated by Lakshmi Mobility Solution" width="1800" height="1350" loading="lazy">
+            <div class="body">
+              <h3>Bus Contractor Services</h3>
+              <p>Complete school transportation with professional drivers and trained conductors.</p>
+              <a class="more" href="services.html#bus">Learn more →</a>
+            </div>
+          </article>
+          <article class="svc-card reveal" style="--accent:var(--c-green)">
+            <img src="photo-housekeeping.jpg" alt="Housekeeping team in uniform" width="1800" height="1350" loading="lazy">
+            <div class="body">
+              <h3>Housekeeping Services</h3>
+              <p>Professional cleaning and maintenance staff for schools and commercial establishments.</p>
+              <a class="more" href="services.html#housekeeping">Learn more →</a>
+            </div>
+          </article>
+          <article class="svc-card reveal" style="--accent:var(--c-purple)">
+            <img src="photo-drivers.jpg" alt="Drivers and conductors in uniform" width="1800" height="1350" loading="lazy">
+            <div class="body">
+              <h3>Manpower Supply</h3>
+              <p>Reliable drivers, conductors, maids and school support staff, all background verified.</p>
+              <a class="more" href="services.html#manpower">Learn more →</a>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section id="clients" class="clients">
-        <div class="container">
-            <h2 class="section-title">Our Esteemed Clients</h2>
-            <div class="clients-grid">
-                <div class="client-card">
-                    <i class="fas fa-school"></i>
-                    <h3>Sri Chaitanya Techno School</h3>
-                    <p>Nashik, Shirdi, Ahmednagar</p>
-                </div>
-                <div class="client-card">
-                    <i class="fas fa-school"></i>
-                    <h3>Sri Narayana E Techno School</h3>
-                    <p>Nashik</p>
-                </div>
-                <div class="client-card">
-                    <i class="fas fa-school"></i>
-                    <h3>Vigbyour School</h3>
-                    <p>Nashik</p>
-                </div>
-                <div class="client-card">
-                    <i class="fas fa-plus-circle"></i>
-                    <h3>More Clients</h3>
-                    <p>Join our growing family of satisfied clients</p>
-                </div>
-            </div>
+    <section class="contract" id="contract">
+      <div class="wrap contract-inner">
+        <div class="reveal">
+          <p class="eyebrow">For companies &amp; institutions</p>
+          <h2>Buses available <em>on contract.</em></h2>
+          <p>Beyond schools, our buses are available for company and staff transport contracts, with professional drivers and regular maintenance included.</p>
+          <div class="contract-actions">
+            <a class="btn btn-yellow" href="tel:+917020583458"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call for a quote</a>
+            <a class="btn btn-outline light" href="https://wa.me/917020583458?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20hiring%20buses%20on%20contract%20for%20our%20company."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Enquire on WhatsApp</a>
+          </div>
         </div>
+        <ul class="contract-list reveal">
+          <li><b>01</b>Company &amp; staff transport</li>
+          <li><b>02</b>School transport contracts</li>
+          <li><b>03</b>Professional drivers &amp; trained conductors</li>
+          <li><b>04</b>Regularly maintained vehicles</li>
+        </ul>
+      </div>
     </section>
 
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">Contact Us</h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <h3>Get in Touch</h3>
-                    <div class="contact-item">
-                        <i class="fas fa-user-tie"></i>
-                        <div>
-                            <strong>Kannan Iyer - Director</strong><br>
-                            <a href="tel:+917020583458" style="color: var(--purple);">7020583458</a>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-user-tie"></i>
-                        <div>
-                            <strong>Bindu Iyer - Director</strong><br>
-                            <a href="tel:+919730345675" style="color: var(--purple);">9730345675</a>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-envelope"></i>
-                        <div>
-                            <strong>Email</strong><br>
-                            <a href="mailto:mobilitylakshmi@gmail.com" style="color: var(--purple);">mobilitylakshmi@gmail.com</a>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <div>
-                            <strong>Address</strong><br>
-                            Shop No. 5069, Roongta Shopping Hub,<br>
-                            Near Surya Hotel, Kamod Nagar,<br>
-                            Nashik – 422009
-                        </div>
-                    </div>
-                    <a href="https://wa.me/917020583458" class="whatsapp-button">
-                        <i class="fab fa-whatsapp"></i>
-                        WhatsApp Us
-                    </a>
-                </div>
-                <div class="contact-form">
-                    <h3>Send us a Message</h3>
-                    <form onsubmit="handleSubmit(event)">
-                        <div class="form-group">
-                            <label for="name">Your Name</label>
-                            <input type="text" id="name" name="name" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Email Address</label>
-                            <input type="email" id="email" name="email" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="phone">Phone Number</label>
-                            <input type="tel" id="phone" name="phone">
-                        </div>
-                        <div class="form-group">
-                            <label for="service">Service Interest</label>
-                            <select id="service" name="service" style="width: 100%; padding: 1rem; border: 2px solid #e0e0e0; border-radius: 10px;">
-                                <option value="">Select a Service</option>
-                                <option value="bus-contractor">Bus Contractor Services</option>
-                                <option value="housekeeping">Housekeeping Services</option>
-                                <option value="manpower">Manpower Supply</option>
-                                <option value="other">Other</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Message</label>
-                            <textarea id="message" name="message" rows="4" required></textarea>
-                        </div>
-                        <button type="submit" class="submit-btn">Send Message</button>
-                    </form>
-                </div>
-            </div>
+    <section class="section">
+      <div class="wrap split">
+        <figure class="split-media reveal" style="margin:0">
+          <div class="zoom"><img src="photo-handover-family.jpg" alt="Directors Bindu Iyer and Kannan Iyer at a new bus handover" width="1100" height="1379" loading="lazy"></div>
+          <figcaption>Directors Kannan Iyer and Bindu Iyer at a new bus handover</figcaption>
+        </figure>
+        <div class="body reveal">
+          <p class="eyebrow">About us</p>
+          <h2 class="statement" style="margin-bottom:22px">Your trusted partner in <em>mobility &amp; manpower.</em></h2>
+          <p>With over 25 years of combined experience, Lakshmi Mobility Solution Pvt. Ltd. was incorporated in 2013 to bring professional, reliable services to educational institutions and businesses.</p>
+          <p>Led by directors Kannan Iyer and Bindu Iyer, our commitment to safety and customer satisfaction has made us a preferred partner for schools across Maharashtra.</p>
+          <a class="btn btn-outline" href="about.html">Our story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
+      </div>
     </section>
 
-    <footer>
-        <div class="footer-content">
-            <div class="footer-logo">
-                LAKSHMI <span class="rainbow-text">MOBILITY</span>
-            </div>
-            <p>Safe Mobility, Trusted Manpower, Complete Solutions</p>
-            <div class="footer-links">
-                <a href="#home">Home</a>
-                <a href="#about">About</a>
-                <a href="#services">Services</a>
-                <a href="#clients">Clients</a>
-                <a href="#contact">Contact</a>
-            </div>
-            <div class="footer-info">
-                <p><strong>LAKSHMI MOBILITY SOLUTION PVT. LTD.</strong></p>
-                <p>CIN: [To be updated] | Incorporation Year: 2013</p>
-                <p>&copy; 2025 LAKSHMI MOBILITY SOLUTION PVT. LTD. All rights reserved.</p>
-            </div>
+    <section class="cta">
+      <div class="wrap cta-inner">
+        <div>
+          <h2>Looking for a dependable partner?</h2>
+          <p>Call or WhatsApp us, and we'll get back to you quickly.</p>
         </div>
-    </footer>
-
-    <script>
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
-        const rotatingTexts = document.querySelectorAll('.rotating-text span');
-        let currentIndex = 0;
-        setInterval(() => {
-            rotatingTexts[currentIndex].classList.remove('active');
-            currentIndex = (currentIndex + 1) % rotatingTexts.length;
-            rotatingTexts[currentIndex].classList.add('active');
-        }, 3000);
-        function handleSubmit(event) {
-            event.preventDefault();
-            const formData = new FormData(event.target);
-            const data = Object.fromEntries(formData);
-            if (!data.name || !data.email || !data.message) {
-                alert('Please fill in all required fields.');
-                return;
-            }
-            alert(`Thank you for your message, ${data.name}! We will get back to you soon at ${data.email}.`);
-            event.target.reset();
-        }
-        window.addEventListener('scroll', function() {
-            const header = document.querySelector('header');
-            if (window.scrollY > 100) {
-                header.style.background = 'rgba(63, 81, 181, 0.95)';
-                header.style.backdropFilter = 'blur(10px)';
-            } else {
-                header.style.background = 'linear-gradient(135deg, var(--purple), var(--violet))';
-                header.style.backdropFilter = 'none';
-            }
-        });
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-        const observer = new IntersectionObserver(function(entries) {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                   ">
-        <div class="container">
-            <h2 class="section-title">Our Services</h2>
-            <div class="services-grid">
-                <div class="service-card">
-                    <i class="fas fa-bus"></i>
-                    <h3>Bus Contractor Services</h3>
-                    <p>Complete school transportation solutions with professional drivers and trained conductors.</p>
-                    <ul class="service-features">
-                        <li>School bus services</li>
-                        <li>Professional drivers</li>
-                        <li>Trained conductors</li>
-                        <li>Safe & reliable transport</li>
-                        <li>Regular maintenance</li>
-                    </ul>
-                </div>
-                <div class="service-card">
-                    <i class="fas fa-broom"></i>
-                    <h3>Housekeeping Services</h3>
-                    <p>Professional cleaning and maintenance staff for schools and commercial establishments.</p>
-                    <ul class="service-features">
-                        <li>Professional cleaning staff</li>
-                        <li>Regular maintenance</li>
-                        <li>School premises cleaning</li>
-                        <li>Commercial establishments</li>
-                        <li>Quality assurance</li>
-                    </ul>
-                </div>
-                <div class="service-card">
-                    <i class="fas fa-users"></i>
-                    <h3>Manpower Supply</h3>
-                    <p>Reliable manpower solutions including drivers, conductors, maids, and support staff.</p>
-                    <ul class="service-features">
-                        <li>Experienced drivers</li>
-                        <li>Trained conductors</li>
-                        <li>Professional maids</li>
-                        <li>School support staff</li>
-                        <li>Background verified</li>
-                    </ul>
-                </div>
-            </div>
+        <div class="cta-actions">
+          <a class="btn btn-yellow" href="tel:+917020583458"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call +91 70205 83458</a>
+          <a class="btn btn-wa" href="https://wa.me/917020583458?text=Hello%20Lakshmi%20Mobility%20Solution%2C%20I%20would%20like%20to%20enquire%20about%20your%20services."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
         </div>
+      </div>
     </section>
+  </main>
 
-    <section id="clients" class="clients">
-        <div class="container">
-            <h2 class="section-title">Our Esteemed Clients</h2>
-            <div class="clients-grid">
-                <div class="client-card">
-                    <i class="fas fa-school"></i>
-                    <h3>Sri Chaitanya Techno School</h3>
-                    <p>Nashik, Shirdi, Ahmednagar</p>
-                </div>
-                <div class="client-card">
-                    <i class="fas fa-school"></i>
-                    <h3>Sri Narayana E Techno School</h3>
-                    <p>Nashik</p>
-                </div>
-                <div class="client-card">
-                    <i class="fas fa-school"></i>
-                    <h3>Vigbyour School</h3>
-                    <p>Nashik</p>
-                </div>
-                <div class="client-card">
-                    <i class="fas fa-plus-circle"></i>
-                    <h3>More Clients</h3>
-                    <p>Join our growing family of satisfied clients</p>
-                </div>
-            </div>
-        </div>
-    </section>
+  <footer class="site-footer">
+    <div class="rainbow"></div>
+    <div class="wrap footer-inner">
+      <div>
+        <span class="brand-blocks" aria-hidden="true"><span>L</span><span>A</span><span>K</span><span>S</span><span>H</span><span>M</span><span>I</span></span>
+        <p class="brand-name" style="margin:8px 0 0">Mobility Solution Pvt. Ltd.</p>
+        <p style="margin:14px 0 0;max-width:360px">School bus contractor, housekeeping services and manpower supply. Safe mobility, trusted manpower, complete solutions.</p>
+        <address>Shop No. 5069, Roongta Shopping Hub,<br>Opp. Opal Blue Hospital, Kamod Nagar,<br>Indira Nagar, Nashik – 422009</address>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="clients.html">Clients</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Talk to us</h4>
+        <ul>
+          <li><a href="tel:+917020583458">Kannan Iyer · +91 70205 83458</a></li>
+          <li><a href="tel:+919730345675">Bindu Iyer · +91 97303 45675</a></li>
+          <li><a href="mailto:mobilitylakshmi@gmail.com">mobilitylakshmi@gmail.com</a></li>
+          <li><a href="https://wa.me/917020583458?text=Hello%20Lakshmi%20Mobility%20Solution%2C%20I%20would%20like%20to%20enquire%20about%20your%20services.">WhatsApp us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="yr">2026</span> Lakshmi Mobility Solution Pvt. Ltd. · Incorporated 2013</span>
+      <span>Nashik, Maharashtra</span>
+    </div>
+  </footer>
 
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">Contact Us</h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <h3>Get in Touch</h3>
-                    <div class="contact-item">
-                        <i class="fas fa-user-tie"></i>
-                        <div>
-                            <strong>Kannan Iyer - Director</strong><br>
-                            <a href="tel:+917020583458" style="color: var(--purple);">7020583458</a>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-user-tie"></i>
-                        <div>
-                            <strong>Bindu Iyer - Director</strong><br>
-                            <a href="tel:+919730345675" style="color: var(--purple);">9730345675</a>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-envelope"></i>
-                        <div>
-                            <strong>Email</strong><br>
-                            <a href="mailto:mobilitylakshmi@gmail.com" style="color: var(--purple);">mobilitylakshmi@gmail.com</a>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <div>
-                            <strong>Address</strong><br>
-                            Shop No. 5069, Roongta Shopping Hub,<br>
-                            Near Surya Hotel, Kamod Nagar,<br>
-                            Nashik – 422009
-                        </div>
-                    </div>
-                    <a href="https://wa.me/917020583458" class="whatsapp-button">
-                        <i class="fab fa-whatsapp"></i>
-                        WhatsApp Us
-                    </a>
-                </div>
-                <div class="contact-form">
-                    <h3>Send us a Message</h3>
-                    <form onsubmit="handleSubmit(event)">
-                        <div class="form-group">
-                            <label for="name">Your Name</label>
-                            <input type="text" id="name" name="name" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Email Address</label>
-                            <input type="email" id="email" name="email" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="phone">Phone Number</label>
-                            <input type="tel" id="phone" name="phone">
-                        </div>
-                        <div class="form-group">
-                            <label for="service">Service Interest</label>
-                            <select id="service" name="service" style="width: 100%; padding: 1rem; border: 2px solid #e0e0e0; border-radius: 10px;">
-                                <option value="">Select a Service</option>
-                                <option value="bus-contractor">Bus Contractor Services</option>
-                                <option value="housekeeping">Housekeeping Services</option>
-                                <option value="manpower">Manpower Supply</option>
-                                <option value="other">Other</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Message</label>
-                            <textarea id="message" name="message" rows="4" required></textarea>
-                        </div>
-                        <button type="submit" class="submit-btn">Send Message</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
+  <a class="wa-float" href="https://wa.me/917020583458?text=Hello%20Lakshmi%20Mobility%20Solution%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." aria-label="Chat with us on WhatsApp">
+    <span style="color:#fff"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></span>
+  </a>
 
-    <footer>
-        <div class="footer-content">
-            <div class="footer-logo">
-                LAKSHMI <span class="rainbow-text">MOBILITY</span>
-            </div>
-            <p>Safe Mobility, Trusted Manpower, Complete Solutions</p>
-            <div class="footer-links">
-                <a href="#home">Home</a>
-                <a href="#about">About</a>
-                <a href="#services">Services</a>
-                <a href="#clients">Clients</a>
-                <a href="#contact">Contact</a>
-            </div>
-            <div class="footer-info">
-                <p><strong>LAKSHMI MOBILITY SOLUTION PVT. LTD.</strong></p>
-                <p>CIN: [To be updated] | Incorporation Year: 2013</p>
-                <p>&copy; 2025 LAKSHMI MOBILITY SOLUTION PVT. LTD. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
-
-        const rotatingTexts = document.querySelectorAll('.rotating-text span');
-        let currentIndex = 0;
-
-        setInterval(() => {
-            rotatingTexts[currentIndex].classList.remove('active');
-            currentIndex = (currentIndex + 1) % rotatingTexts.length;
-            rotatingTexts[currentIndex].classList.add('active');
-        }, 3000);
-
-        function handleSubmit(event) {
-            event.preventDefault();
-            const formData = new FormData(event.target);
-            const data = Object.fromEntries(formData);
-            if (!data.name || !data.email || !data.message) {
-                alert('Please fill in all required fields.');
-                return;
-            }
-            alert(`Thank you for your message, ${data.name}! We will get back to you soon at ${data.email}.`);
-            event.target.reset();
-        }
-
-        window.addEventListener('scroll', function() {
-            const header = document.querySelector('header');
-            if (window.scrollY > 100) {
-                header.style.background = 'rgba(63, 81, 181, 0.95)';
-                header.style.backdropFilter = 'blur(10px)';
-            } else {
-                header.style.background = 'linear-gradient(135deg, var(--purple), var(--violet))';
-                header.style.backdropFilter = 'none';
-            }
-        });
-
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver(function(entries) {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('fade-in-up');
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.service-card, .client-card').forEach(card => {
-            observer.observe(card);
-        });
-
-        document.querySelectorAll('a[href^="tel:"]').forEach(link => {
-            link.addEventListener('click', function() {
-                console.log('Call initiated to:', this.href);
-            });
-        });
-
-        document.querySelector('.whatsapp-button').addEventListener('click', function() {
-            console.log('WhatsApp chat initiated');
-        });
-    </script>
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+    (function () {
+      var els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      els.forEach(function (e) { io.observe(e); });
+    })();
+  </script>
 </body>
 </html>
